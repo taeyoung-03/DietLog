@@ -1,8 +1,64 @@
-# (앱 이름)
+# Dief Diet Log — 내 손 안의 다이어트 친구
+
+> **Dief** = **Die**t + **F**riend, 여기에 식사 기록(**Diet Log**)을 더한 이름입니다. 매일 먹은 음식을 기록하고, 하루·한 주·한 달의 영양 균형을 보여 주는 식단 관리 앱입니다.
 
 ## 1. 앱 소개
 
+Dief Diet Log는 Jetpack Compose로 만든 Android 식단 관리 앱입니다. 식사 날짜·시간, 끼니, 사진, 먹은 음식과 섭취량(g)을 기록하면 식품의약품안전처 공공 데이터를 바탕으로 열량과 탄수화물·단백질·지방을 계산해 보여 줍니다.
+
+### 주요 기능
+| 구분 | 기능 |
+|---|---|
+| 식사 입력 | 날짜·시간 선택, 끼니(조식·중식·석식·간식/음료) 선택, 사진 선택·변경·삭제 |
+| | 음식·반찬 검색(입력하면 검색창 아래로 목록이 펼쳐짐), 여러 음식 추가, 음식별 섭취량(g) 입력 |
+| | 저장 전에 열량·탄수화물·단백질·지방 합계 미리보기, 잘못된 섭취량 오류 안내 |
+| 식사 목록 | 오늘의 식사 요약(오늘 열량·끼니 수) |
+| | 날짜별로 묶은 목록(사진, 입력 시간, 끼니, 열량)과 날짜별 열량·끼니 수 요약 |
+| | 카드를 누르면 펼쳐져 음식별 섭취량·열량과 영양소 합계 표시, '상세 보기'로 상세 화면 이동 |
+| 상세·수정·삭제 | 상세 화면에서 사진, 날짜·시간·끼니, 음식별 섭취량, 총 열량과 탄수화물·단백질·지방 확인 |
+| | 저장한 식사 수정(음식 추가·삭제, 섭취량 변경), 확인 창을 거친 삭제 |
+| 식사 분석 | 오늘·최근 7일·최근 1개월(기본) 기간 선택 |
+| | 기간의 총 열량과 탄수화물·단백질·지방, 조식·중식·석식·간식/음료별 열량 비율과 영양소 |
+| 저장 | Room 데이터베이스에 저장해 앱을 다시 실행해도 기록과 사진이 유지됨 |
+| 데이터 출처 | 앱 화면 하단에 영양 데이터 출처(식품의약품안전처) 표시 |
+
+### 사용 기술
+| 구분 | 내용 |
+|---|---|
+| 언어·UI | Kotlin, Jetpack Compose, Material 3 |
+| 구조 | MVVM (ViewModel + `StateFlow`, 화면별 UiState) |
+| 저장 | Room (식사 1 : 음식 N, 트랜잭션 저장·수정, 외래 키 CASCADE 삭제) |
+| 화면 이동 | Navigation Compose (목록 → 입력 / 상세 → 수정 / 분석, 식사 id를 인자로 전달) |
+| 사진 | Android Photo Picker, `takePersistableUriPermission`으로 읽기 권한 유지, Coil로 표시 |
+| 데이터 | `app/src/main/assets/foods.csv` (식약처 표준데이터 음식 100개) |
+| 테스트 | JUnit4 로컬 단위 테스트 40개, Compose UI 테스트 11개 |
+
 ## 2. 설치 및 실행 방법
+
+### 요구 환경
+- Android Studio (Android Gradle Plugin 9.3.3, Gradle 9.5.0을 지원하는 버전), Android SDK 37
+- 실행 기기: Android 9(API 28) 이상의 에뮬레이터 또는 실제 기기
+- 주요 버전: Kotlin 2.2.10, Compose BOM 2026.02.01, Room 2.8.5, Navigation Compose 2.8.8 (`gradle/libs.versions.toml`)
+
+### 실행 순서
+1. 저장소를 내려받습니다.
+   ```bash
+   git clone https://github.com/taeyoung-03/DietLog.git
+   ```
+2. Android Studio에서 `File > Open`으로 내려받은 폴더를 엽니다.
+   - 폴더 경로에 한글이 있으면 빌드가 거부될 수 있으므로 영문 경로(예: `C:\AndroidProjects\DietLog`)에 두는 것을 권장합니다.
+   - `local.properties`(SDK 위치)는 Android Studio가 자동으로 만듭니다.
+3. Gradle Sync가 끝나면 에뮬레이터나 기기를 연결하고 실행(▶, `app`)합니다.
+4. 처음 실행하면 기록이 없는 빈 목록이 보입니다. '식사 추가'로 식사를 입력해 사용합니다.
+
+### 테스트 실행
+- Android Studio: `app/src/test` 폴더를 우클릭 → `Run 'Tests in ...'` (단위 테스트), 에뮬레이터를 켠 상태에서 `app/src/androidTest` 폴더를 우클릭 → `Run 'Tests in ...'` (Compose UI 테스트)
+- 명령줄(프로젝트 폴더에서):
+  ```bash
+  ./gradlew app:testDebugUnitTest
+  ./gradlew app:connectedDebugAndroidTest
+  ```
+  Windows에서는 `gradlew.bat`을 사용합니다. UI 테스트는 실행 중인 에뮬레이터나 연결된 기기가 필요합니다.
 
 ## 3. 영양 데이터 출처
 
@@ -674,3 +730,5 @@ Room 구현 코드가 생성되지 않아 앱이 바로 종료되는 문제를 K
 ## 6. 시연 영상 (YouTube)
 
 ## 7. GitHub 저장소
+
+https://github.com/taeyoung-03/DietLog
