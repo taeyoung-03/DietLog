@@ -13,3 +13,10 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# 개인 작업 메모(LLM 작업 기록, PC 경로 포함) — 제출물 아님
+/CLAUDE.md
+/진행상황 정리.md
+
+# Android Studio 실행 기기 선택 기록(PC 사용자 경로 포함)
+/.idea/deploymentTargetSelector.xml

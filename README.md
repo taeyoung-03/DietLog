@@ -729,6 +729,10 @@ Room 구현 코드가 생성되지 않아 앱이 바로 종료되는 문제를 K
 
 ## 6. 시연 영상 (YouTube)
 
+https://youtu.be/3zCG4N3M3qU
+
+앱의 전체 기능 시연과 단위 테스트·Compose UI 테스트 실행 결과를 담았습니다.
+
 ## 7. GitHub 저장소
 
 https://github.com/taeyoung-03/DietLog
